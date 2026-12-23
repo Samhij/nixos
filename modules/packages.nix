@@ -9,6 +9,7 @@ in {
     zig
     gnumake
     gamescope
+    dpms-off
   ];
 
   programs.nix-ld.enable = true;

@@ -35,8 +35,9 @@
     pavucontrol
     discord
     fluxer-bin
-    phpstorm
     loupe
+    phpstorm
+    rust-rover
   ];
 
   hypr = with pkgs; [

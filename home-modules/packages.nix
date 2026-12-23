@@ -8,6 +8,7 @@
     fzf
     nh
     fastfetch
+    wl-clipboard
   ];
 
   devTools = with pkgs; [

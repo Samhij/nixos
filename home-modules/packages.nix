@@ -12,6 +12,7 @@
     wl-clipboard
     glib.bin
     asciiquarium-transparent
+    unzip
   ];
 
   devTools = with pkgs; [

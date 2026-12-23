@@ -7,6 +7,7 @@ in {
     rustc
     cargo
     zig
+    python314
     gnumake
     gamescope
     dpms-off

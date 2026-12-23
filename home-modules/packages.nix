@@ -66,8 +66,10 @@ in {
       # removes them from $all and prints them after its line break.
       format = "$all";
       character = {
-        success_symbol = "[➜](bold green) ";
-        error_symbol = "[✗](bold red) ";
+        # Starship's default character format is "$symbol ", so the symbols
+        # themselves should not include a trailing space.
+        success_symbol = "[➜](bold green)";
+        error_symbol = "[✗](bold red)";
       };
     };
   };

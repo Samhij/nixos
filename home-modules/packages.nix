@@ -4,22 +4,6 @@
   pkgs,
   ...
 }: let
-  hyprsaverPkg = inputs.hyprsaver.packages.${pkgs.system}.default;
-  hyprsaverWrapped = pkgs.symlinkJoin {
-    name = "hyprsaver-wrapped";
-    paths = [hyprsaverPkg];
-    nativeBuildInputs = [pkgs.makeWrapper];
-    postBuild = ''
-      wrapProgram $out/bin/hyprsaver \
-        --prefix LD_LIBRARY_PATH : "${pkgs.lib.makeLibraryPath [
-        pkgs.libGL
-        pkgs.libglvnd
-        pkgs.wayland
-        pkgs.libxkbcommon
-      ]}:/run/opengl-driver/lib"
-    '';
-  };
-
   cliTools = with pkgs; [
     ripgrep
     fzf
@@ -55,7 +39,6 @@
   ];
 
   hypr = with pkgs; [
-    hyprsaverWrapped
     hyprlauncher
     hyprpaper
     hyprlock

@@ -52,6 +52,18 @@ in {
     };
   };
 
+  programs.gh = {
+    enable = true;
+    gitCredentialHelper.enable = true;
+    settings = {
+      git_protocol = "ssh";
+      prompt = "enabled";
+    };
+    extensions = with pkgs; [
+      gh-dash
+    ];
+  };
+
   programs.starship = {
     enable = true;
     enableInteractive = true;

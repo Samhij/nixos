@@ -84,8 +84,7 @@
         };
 
         clock = {
-          format = " {:%H:%M}";
-          format-alt = " {:%a %d %b  %H:%M}";
+          format = "{:%a %d %b  %H:%M}";
           tooltip-format = "<tt>{calendar}</tt>";
         };
       };

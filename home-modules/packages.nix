@@ -93,6 +93,11 @@ in {
         success_symbol = "[➜](bold green)";
         error_symbol = "[✗](bold red)";
       };
+      nix_shell = {
+        # Default is "❄️  " (two spaces) for terminals that treat the
+        # snowflake as single-width. One space matches the other modules.
+        symbol = "❄️ ";
+      };
     };
   };
 

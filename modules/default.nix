@@ -18,7 +18,13 @@ in {
 
   nix.package = nixpkgsNix.nixVersions.git;
   nix.settings.experimental-features = ["nix-command" "flakes"];
-  nixpkgs.config.allowUnfree = true;
+
+  nixpkgs.config = {
+    allowUnfree = true;
+    permittedInsecurePackages = [
+      "clion-2026.2.4.1"
+    ];
+  };
 
   networking.hostName = "nixos-btw";
 

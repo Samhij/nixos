@@ -20,6 +20,7 @@
     nix-direnv
     neovim
     cursor-cli
+    code-cursor
   ];
 
   apps = with pkgs; [

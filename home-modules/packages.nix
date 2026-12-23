@@ -38,7 +38,7 @@
     loupe
     phpstorm
     rust-rover
-    stremio
+    stremio-linux-shell
   ];
 
   hypr = with pkgs; [

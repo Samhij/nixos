@@ -10,8 +10,8 @@
     nh
     fastfetch
     wl-clipboard
-    # VS Code and other Electron apps call `gio trash` on Hyprland.
     glib.bin
+    asciiquarium-transparent
   ];
 
   devTools = with pkgs; [

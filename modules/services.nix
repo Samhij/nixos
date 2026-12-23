@@ -2,11 +2,17 @@
   networking.networkmanager.enable = true;
   time.timeZone = "Europe/Amsterdam";
 
+  virtualisation.docker.enable = true;
+
   services.printing.enable = true;
   services.openssh.enable = true;
   services.tailscale.enable = true;
 
-  virtualisation.docker.enable = true;
+  services.flatpak = {
+    enable = true;
+    packages = ["org.vinegarhq.Sober"];
+    update.auto.enable = true;
+  };
 
   services.dunst = {
     enable = true;

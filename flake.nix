@@ -5,6 +5,7 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     code-cursor-nix.url = "github:jacopone/code-cursor-nix";
     hyprsaver.url = "github:maravexa/hyprsaver";
+    nix-flatpak.url = "github:gmodena/nix-flatpak/latest";
 
     grok-bot = {
       url = "github:jordangarrison/grok-bot-flake";
@@ -21,6 +22,7 @@
     self,
     nixpkgs,
     home-manager,
+    nix-flatpak,
     ...
   } @ inputs: let
     hostname = "nixos-btw";
@@ -40,6 +42,7 @@
       modules = [
         ./modules
         ./hardware-configuration.nix
+        nix-flatpak.nixosModules.nix-flatpak
 
         home-manager.nixosModules.home-manager
         {

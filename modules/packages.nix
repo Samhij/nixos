@@ -8,9 +8,11 @@ in {
     cargo
     zig
     gnumake
+    gamescope
   ];
 
   programs.nix-ld.enable = true;
   programs.dconf.enable = true;
   programs.fish.enable = true;
+  programs.steam.enable = true;
 }

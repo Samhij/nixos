@@ -23,6 +23,10 @@ in {
 
   networking.hostName = "nixos-btw";
 
+  networking.hosts = {
+    "127.0.0.1" = ["portal.test" "artist-site.test"];
+  };
+
   users.users.sam = {
     isNormalUser = true;
     extraGroups = ["wheel" "docker"];

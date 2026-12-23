@@ -33,7 +33,6 @@
     hyprlauncher
     hyprpaper
     hyprlock
-    hyprshot
   ];
 
   fonts = with pkgs; [
@@ -42,6 +41,11 @@
   ];
 in {
   home.packages = cliTools ++ devTools ++ apps ++ hypr ++ fonts;
+
+  programs.hyprshot = {
+    enable = true;
+    saveLocation = "$HOME/Pictures/Screenshots";
+  };
 
   programs.git = {
     enable = true;

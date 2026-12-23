@@ -37,6 +37,7 @@ local lock        = "hyprlock"
 -- See https://wiki.hypr.land/configuring/core/autostart/
 hl.on("hyprland.start", function()
     hl.exec_cmd(menu .. " -d")
+    hl.exec_cmd("hyprpaper")
 end)
 
 -------------------------------

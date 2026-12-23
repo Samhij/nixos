@@ -1,0 +1,18 @@
+{...}: {
+  services.displayManager.ly.enable = true;
+  services.xserver.xkb.layout = "us";
+  services.xserver.xkb.options = "eurosign:e,caps:escape";
+
+  services.pipewire = {
+    enable = true;
+    pulse.enable = true;
+  };
+
+  programs.firefox.enable = true;
+  programs._1password-gui.enable = true;
+
+  programs.hyprland = {
+    enable = true;
+    withUWSM = true;
+  };
+}

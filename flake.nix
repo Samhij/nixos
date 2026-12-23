@@ -1,0 +1,47 @@
+{
+  description = "My NixOS Flake Configuration";
+
+  inputs = {
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
+  outputs = {
+    self,
+    nixpkgs,
+    home-manager,
+    ...
+  } @ inputs: let
+    hostname = "nixos-btw";
+    system = "x86_64-linux";
+    pkgs = nixpkgs.legacyPackages.${system};
+  in {
+    devShells.${system}.default = pkgs.mkShell {
+      packages = with pkgs; [
+        nixd
+        alejandra
+      ];
+    };
+
+    nixosConfigurations.${hostname} = nixpkgs.lib.nixosSystem {
+      inherit system;
+      modules = [
+        ./modules
+        ./hardware-configuration.nix
+
+        home-manager.nixosModules.home-manager
+        {
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
+          # Move colliding files aside (e.g. ~/.config/nvim -> ~/.config/nvim.backup)
+          # instead of failing activation.
+          home-manager.backupFileExtension = "backup";
+          home-manager.users.sam = import ./home-modules;
+        }
+      ];
+    };
+  };
+}

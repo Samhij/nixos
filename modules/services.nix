@@ -5,6 +5,8 @@
   services.printing.enable = true;
   services.openssh.enable = true;
 
+  virtualisation.docker.enable = true;
+
   services.dunst = {
     enable = true;
 

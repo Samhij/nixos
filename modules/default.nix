@@ -24,7 +24,7 @@ in {
 
   users.users.sam = {
     isNormalUser = true;
-    extraGroups = ["wheel"];
+    extraGroups = ["wheel" "docker"];
     shell = pkgs.fish;
   };
 

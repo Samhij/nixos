@@ -35,12 +35,37 @@
     hyprlock
   ];
 
+  jetbrains = with pkgs; [
+    # JVM and Python
+    intellij-idea
+    intellij-idea-oss
+    pycharm
+    pycharm-oss
+
+    # Systems and compiled languages
+    clion
+    goland
+    rider
+    rust-rover
+
+    # Web, database, and data
+    datagrip
+    dataspell
+    phpstorm
+    ruby-mine
+    webstorm
+
+    # Remote and language tooling
+    jetbrains-gateway
+    jetbrains-mps
+  ];
+
   fonts = with pkgs; [
     nerd-fonts.jetbrains-mono
     nerd-fonts.iosevka
   ];
 in {
-  home.packages = cliTools ++ devTools ++ apps ++ hypr ++ fonts;
+  home.packages = cliTools ++ devTools ++ apps ++ hypr ++ jetbrains ++ fonts;
 
   programs.hyprshot = {
     enable = true;

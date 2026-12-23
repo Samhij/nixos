@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    code-cursor-nix.url = "github:jacopone/code-cursor-nix";
 
     grok-bot = {
       url = "github:jordangarrison/grok-bot-flake";

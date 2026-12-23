@@ -23,11 +23,11 @@
     nix-direnv
     neovim
     cursor-cli
-    code-cursor
   ];
 
   apps = with pkgs; [
     inputs.grok-bot.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.code-cursor-nix.packages.${pkgs.stdenv.hostPlatform.system}.cursor
     kitty
     vscode
     nemo

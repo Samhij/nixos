@@ -38,9 +38,7 @@
   jetbrains = with pkgs; [
     # JVM and Python
     intellij-idea
-    intellij-idea-oss
     pycharm
-    pycharm-oss
 
     # Systems and compiled languages
     clion
@@ -54,10 +52,6 @@
     phpstorm
     ruby-mine
     webstorm
-
-    # Remote and language tooling
-    jetbrains-gateway
-    jetbrains-mps
   ];
 
   fonts = with pkgs; [

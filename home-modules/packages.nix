@@ -26,8 +26,8 @@
   ];
 
   apps = with pkgs; [
-    inputs.grok-bot.packages.${pkgs.stdenv.hostPlatform.system}.default
-    inputs.code-cursor-nix.packages.${pkgs.stdenv.hostPlatform.system}.cursor
+    inputs.grok-bot.packages.${pkgs.system}.default
+    inputs.code-cursor-nix.packages.${pkgs.system}.cursor
     kitty
     vscode
     nemo
@@ -39,6 +39,7 @@
   ];
 
   hypr = with pkgs; [
+    inputs.hyprsaver.packages.${pkgs.system}.default
     hyprlauncher
     hyprpaper
     hyprlock

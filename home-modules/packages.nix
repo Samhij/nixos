@@ -35,6 +35,7 @@
     discord
     fluxer-bin
     phpstorm
+    loupe
   ];
 
   hypr = with pkgs; [

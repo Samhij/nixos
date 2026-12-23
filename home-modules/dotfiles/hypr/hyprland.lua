@@ -27,6 +27,7 @@ local terminal    = "kitty"
 local fileManager = "nemo"
 local menu        = "hyprlauncher"
 local browser     = "firefox"
+local lock        = "hyprlock"
 
 
 -------------------
@@ -34,6 +35,9 @@ local browser     = "firefox"
 -------------------
 
 -- See https://wiki.hypr.land/configuring/core/autostart/
+hl.on("hyprland.start", function()
+    hl.exec_cmd(menu .. " -d")
+end)
 
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
@@ -43,6 +47,7 @@ local browser     = "firefox"
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("HYPRSHOT_DIR", "/home/sam/Pictures/Screenshots")
 
 
 -----------------------
@@ -251,6 +256,7 @@ hl.bind(mainMod .. " + SHIFT + Q",
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(lock))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m region"))

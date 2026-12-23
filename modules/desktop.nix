@@ -15,4 +15,7 @@
     enable = true;
     withUWSM = true;
   };
+
+  # hyprlock authenticates through PAM; without this it falls back to su.
+  security.pam.services.hyprlock = {};
 }

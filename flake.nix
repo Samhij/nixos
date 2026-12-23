@@ -41,6 +41,7 @@
 
         home-manager.nixosModules.home-manager
         {
+          home-manager.extraSpecialArgs = {inherit inputs;};
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
           # Move colliding files aside (e.g. ~/.config/nvim -> ~/.config/nvim.backup)

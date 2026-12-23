@@ -8,8 +8,19 @@
     pulse.enable = true;
   };
 
-  programs.firefox.enable = true;
   programs._1password-gui.enable = true;
+
+  programs.firefox = {
+    enable = true;
+    policies = {
+      Preferences = {
+        "browser.nova.enabled" = {
+          Value = false;
+          Staus = "locked";
+        };
+      };
+    };
+  };
 
   programs.hyprland = {
     enable = true;

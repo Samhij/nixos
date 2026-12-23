@@ -42,6 +42,7 @@
     hyprlauncher
     hyprpaper
     hyprlock
+    hypridle
   ];
 
   fonts = with pkgs; [

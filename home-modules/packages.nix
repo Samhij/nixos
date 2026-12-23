@@ -28,6 +28,9 @@
     vscode
     nemo
     jetbrains-toolbox
+    pavucontrol
+    discord
+    fluxer-bin
   ];
 
   hypr = with pkgs; [

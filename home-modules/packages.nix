@@ -27,6 +27,7 @@
     kitty
     vscode
     nemo
+    jetbrains-toolbox
   ];
 
   hypr = with pkgs; [
@@ -35,31 +36,12 @@
     hyprlock
   ];
 
-  jetbrains = with pkgs; [
-    # JVM and Python
-    intellij-idea
-    pycharm
-
-    # Systems and compiled languages
-    clion
-    goland
-    rider
-    rust-rover
-
-    # Web, database, and data
-    datagrip
-    dataspell
-    phpstorm
-    ruby-mine
-    webstorm
-  ];
-
   fonts = with pkgs; [
     nerd-fonts.jetbrains-mono
     nerd-fonts.iosevka
   ];
 in {
-  home.packages = cliTools ++ devTools ++ apps ++ hypr ++ jetbrains ++ fonts;
+  home.packages = cliTools ++ devTools ++ apps ++ hypr ++ fonts;
 
   programs.hyprshot = {
     enable = true;

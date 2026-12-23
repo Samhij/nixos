@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "grok-bot": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798021479,
+        "narHash": "sha256-ZntOnC60xXGZlkLqKhS0uHJSIe7i+L+6IsTgN2nDRbA=",
+        "owner": "jordangarrison",
+        "repo": "grok-bot-flake",
+        "rev": "a5c8e38eb007ed96020072211ad8fb0896c2ade7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jordangarrison",
+        "repo": "grok-bot-flake",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -39,6 +59,7 @@
     },
     "root": {
       "inputs": {
+        "grok-bot": "grok-bot",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs"
       }

@@ -35,12 +35,17 @@ local lock        = "hyprlock"
 -------------------
 
 -- See https://wiki.hypr.land/configuring/core/autostart/
+-- Discord and Fluxer create tray icons during startup. Wait until Waybar
+-- owns the StatusNotifier host so those icons are not dropped.
+local waitForTray = (os.getenv("HOME") or "/home/sam") .. "/.config/hypr/wait-for-tray.sh"
+
 hl.on("hyprland.start", function()
     hl.exec_cmd(menu .. " -d")
     hl.exec_cmd("hyprpaper")
-    hl.exec_cmd("discord")
+    hl.exec_cmd("pavucontrol")
+    hl.exec_cmd(waitForTray .. " discord")
     -- Fluxer hides to the tray on --autostart when Start Minimized is enabled.
-    hl.exec_cmd("fluxer-bin --autostart")
+    hl.exec_cmd(waitForTray .. " fluxer-bin --autostart")
 end)
 
 -------------------------------
@@ -52,7 +57,6 @@ end)
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("HYPRSHOT_DIR", "/home/sam/Pictures/Screenshots")
-
 
 -----------------------
 ----- PERMISSIONS -----

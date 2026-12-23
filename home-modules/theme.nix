@@ -14,6 +14,11 @@
   gtk = {
     enable = true;
 
+    font = {
+      name = "Geist";
+      size = 11;
+    };
+
     theme = {
       package = pkgs.tokyonight-gtk-theme;
       # This package only ships Tokyonight-Dark and Tokyonight-Light.
@@ -76,6 +81,7 @@
   dconf.settings = {
     "org/gnome/desktop/interface" = {
       color-scheme = "prefer-dark";
+      font-name = "Geist 11";
     };
 
     "org/cinnamon/dektop/applications/terminal" = {

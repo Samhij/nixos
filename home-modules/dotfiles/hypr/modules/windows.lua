@@ -42,3 +42,8 @@ hl.window_rule({
     match = { class = "^(firefox|code)" },
     opacity = "1.0 override"
 })
+
+hl.window_rule({
+    match = { class = "org.pulseaudio.pavucontrol" },
+    workspace = 9,
+})

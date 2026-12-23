@@ -1,4 +1,5 @@
 {
+  inputs,
   config,
   pkgs,
   ...
@@ -9,6 +10,8 @@
     nh
     fastfetch
     wl-clipboard
+    # VS Code and other Electron apps call `gio trash` on Hyprland.
+    glib.bin
   ];
 
   devTools = with pkgs; [
@@ -24,13 +27,13 @@
   ];
 
   apps = with pkgs; [
+    inputs.grok-bot.packages.${pkgs.stdenv.hostPlatform.system}.default
     kitty
     vscode
     nemo
     pavucontrol
     discord
     fluxer-bin
-
     phpstorm
   ];
 

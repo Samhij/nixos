@@ -16,6 +16,9 @@
     withUWSM = true;
   };
 
+  # Nemo needs GVfs for the Trash folder. Electron apps also need `gio` on PATH.
+  services.gvfs.enable = true;
+
   # hyprlock authenticates through PAM; without this it falls back to su.
   security.pam.services.hyprlock = {};
 }

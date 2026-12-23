@@ -38,6 +38,9 @@ local lock        = "hyprlock"
 hl.on("hyprland.start", function()
     hl.exec_cmd(menu .. " -d")
     hl.exec_cmd("hyprpaper")
+    hl.exec_cmd("discord")
+    -- Fluxer hides to the tray on --autostart when Start Minimized is enabled.
+    hl.exec_cmd("fluxer-bin --autostart")
 end)
 
 -------------------------------

@@ -27,10 +27,11 @@
     kitty
     vscode
     nemo
-    jetbrains-toolbox
     pavucontrol
     discord
     fluxer-bin
+
+    phpstorm
   ];
 
   hypr = with pkgs; [

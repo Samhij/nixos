@@ -86,6 +86,7 @@
         clock = {
           format = "{:%a %d %b  %H:%M}";
           tooltip-format = "<tt>{calendar}</tt>";
+          on-click = "gnome-calendar";
         };
       };
     };

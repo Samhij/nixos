@@ -48,6 +48,8 @@ hl.config({
             passes   = 3,
             vibrancy = 0.2,
         },
+
+        dim_around       = 0.28,
     },
 
     animations = {
@@ -58,8 +60,17 @@ hl.config({
 hl.curve("calm", { type = "bezier", points = { { 0.22, 1.0 }, { 0.36, 1.0 } } })
 
 hl.animation({ leaf = "windows", enabled = true, speed = 4, bezier = "calm", style = "popin 88%" })
+hl.animation({ leaf = "layers", enabled = true, speed = 3, bezier = "calm", style = "popin 88%" })
 hl.animation({ leaf = "fade", enabled = true, speed = 2.5, bezier = "calm" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 3.5, bezier = "calm", style = "slidefade 15%" })
+
+-- Hyprlauncher is a layer surface, so blur and dimming live here.
+hl.layer_rule({
+    match        = { namespace = "hyprlauncher" },
+    blur         = true,
+    ignore_alpha = 0.15,
+    dim_around   = true,
+})
 
 -- Ref https://wiki.hypr.land/configuring/core/rules/workspace-rules/
 -- Workspaces 1-5 stay on DP-1; 6-10 stay on DP-2.

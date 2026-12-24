@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  config,
+  ...
+}: {
   programs.waybar = {
     enable = true;
     systemd = {
@@ -23,6 +27,7 @@
           "memory"
           "network"
           "pulseaudio"
+          "custom/peripherals"
           "tray"
           "clock"
         ];
@@ -76,6 +81,14 @@
           };
           scroll-step = 5;
           on-click-right = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
+        };
+
+        "custom/peripherals" = {
+          exec = "${config.home.profileDirectory}/bin/peripheral-battery waybar";
+          return-type = "json";
+          interval = 30;
+          tooltip = true;
+          on-click = "${config.home.profileDirectory}/bin/peripheral-battery toggle";
         };
 
         tray = {
@@ -153,6 +166,7 @@
       #memory,
       #network,
       #pulseaudio,
+      #custom-peripherals,
       #tray,
       #clock {
         padding: 0 10px;
@@ -182,6 +196,19 @@
       }
 
       #pulseaudio.muted {
+        color: #f7768e;
+      }
+
+      #custom-peripherals {
+        color: #9ece6a;
+      }
+
+      #custom-peripherals.warning {
+        color: #e0af68;
+      }
+
+      #custom-peripherals.critical,
+      #custom-peripherals.unavailable {
         color: #f7768e;
       }
 

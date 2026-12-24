@@ -3,6 +3,7 @@
     ./packages.nix
     ./theme.nix
     ./waybar.nix
+    ./peripheral-battery.nix
     ./portals.nix
   ];
 

@@ -23,4 +23,12 @@
     enable = true;
     theme = "bgrt";
   };
+
+  # Waybar reads Corsair Slipstream battery from the vendor HID command
+  # interface (USB interface 1). Match ENV properties from usb_id: udev
+  # parent keys such as KERNELS and ATTRS must come from one parent.
+  services.udev.extraRules = ''
+    SUBSYSTEM=="hidraw", ENV{ID_VENDOR_ID}=="1b1c", ENV{ID_MODEL_ID}=="1bdc", ENV{ID_USB_INTERFACE_NUM}=="01", GROUP="users", MODE="0660", TAG+="uaccess"
+    SUBSYSTEM=="hidraw", ENV{ID_VENDOR_ID}=="1b1c", ENV{ID_MODEL_ID}=="2b07", ENV{ID_USB_INTERFACE_NUM}=="01", GROUP="users", MODE="0660", TAG+="uaccess"
+  '';
 }

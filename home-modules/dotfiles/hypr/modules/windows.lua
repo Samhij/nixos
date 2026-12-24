@@ -47,3 +47,13 @@ hl.window_rule({
     match = { class = "org.pulseaudio.pavucontrol" },
     workspace = 9,
 })
+
+hl.window_rule({
+    name = "peripheral-battery-popup",
+    match = { class = "^(io.sam.PeripheralBattery|peripheral-battery)$" },
+    float = true,
+    pin = true,
+    size = "320 250",
+    move = "monitor_w-348 52",
+    opacity = "1.0 override",
+})

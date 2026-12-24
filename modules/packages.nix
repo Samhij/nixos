@@ -11,6 +11,7 @@ in {
     gnumake
     gamescope
     dpms-off
+    openrgb-with-all-plugins
   ];
 
   programs.nix-ld.enable = true;

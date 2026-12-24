@@ -1,4 +1,4 @@
-{...}: {
+{pkgs, ...}: {
   networking.networkmanager.enable = true;
   time.timeZone = "Europe/Amsterdam";
 
@@ -7,6 +7,13 @@
   services.printing.enable = true;
   services.openssh.enable = true;
   services.tailscale.enable = true;
+
+  services.hardware.openrgb = {
+    enable = true;
+    package = pkgs.openrgb-with-all-plugins;
+    motherboard = "amd";
+    server.port = 6742;
+  };
 
   services.flatpak = {
     enable = true;

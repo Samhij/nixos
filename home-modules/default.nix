@@ -3,6 +3,7 @@
     ./packages.nix
     ./theme.nix
     ./waybar.nix
+    ./portals.nix
   ];
 
   home.stateVersion = "26.11";

@@ -39,6 +39,7 @@
     phpstorm
     rust-rover
     stremio-linux-shell
+    gnome-calendar
   ];
 
   hypr = with pkgs; [

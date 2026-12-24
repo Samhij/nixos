@@ -1,4 +1,4 @@
-{...}: {
+{pkgs, ...}: {
   programs.waybar = {
     enable = true;
     systemd = {
@@ -86,7 +86,7 @@
         clock = {
           format = "{:%a %d %b  %H:%M}";
           tooltip-format = "<tt>{calendar}</tt>";
-          on-click = "gnome-calendar";
+          on-click = "${pkgs.firefox}/bin/firefox https://calendar.google.com";
         };
       };
     };

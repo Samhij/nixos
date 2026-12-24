@@ -35,8 +35,8 @@ local lock        = "hyprlock"
 -------------------
 
 -- See https://wiki.hypr.land/configuring/core/autostart/
--- Discord, Fluxer, and OpenRGB create tray icons during startup. Wait until
--- Waybar owns the StatusNotifier host so those icons are not dropped.
+-- Discord, Fluxer, OpenRGB, and Steam create tray icons during startup. Wait
+-- until Waybar owns the StatusNotifier host so those icons are not dropped.
 local waitForTray = (os.getenv("HOME") or "/home/sam") .. "/.config/hypr/wait-for-tray.sh"
 
 hl.on("hyprland.start", function()
@@ -48,6 +48,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd(waitForTray .. " fluxer-bin --autostart")
     -- OpenRGB hides to the tray with --startminimized.
     hl.exec_cmd(waitForTray .. " openrgb --startminimized")
+    -- Steam hides to the tray with -silent.
+    hl.exec_cmd(waitForTray .. " steam -silent")
 end)
 
 -------------------------------

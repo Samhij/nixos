@@ -44,11 +44,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798021479,
-        "narHash": "sha256-ZntOnC60xXGZlkLqKhS0uHJSIe7i+L+6IsTgN2nDRbA=",
+        "lastModified": 1798108770,
+        "narHash": "sha256-8y2J3G3awKE7cooz4mVuz3dpH52KlnnYpIFOeRhnCkY=",
         "owner": "jordangarrison",
         "repo": "grok-bot-flake",
-        "rev": "a5c8e38eb007ed96020072211ad8fb0896c2ade7",
+        "rev": "de6614c0d364c8fd4dcfb94e20ca8b84d9b0c1da",
         "type": "github"
       },
       "original": {

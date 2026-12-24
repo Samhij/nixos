@@ -115,6 +115,22 @@ class HidLock:
             self._fd = None
 
 
+def usb_receiver_present(product_id: int) -> bool:
+    usb_root = Path("/sys/bus/usb/devices")
+    if not usb_root.exists():
+        return False
+    want_product = f"{product_id:04x}"
+    for entry in usb_root.iterdir():
+        try:
+            vendor = (entry / "idVendor").read_text().strip().lower()
+            product = (entry / "idProduct").read_text().strip().lower()
+        except OSError:
+            continue
+        if vendor == f"{VENDOR_ID:04x}" and product == want_product:
+            return True
+    return False
+
+
 def find_command_hidraw(product_id: int) -> str | None:
     hidraw_root = Path("/sys/class/hidraw")
     if not hidraw_root.exists():
@@ -255,6 +271,41 @@ def read_receiver(product_id: int, kind: str) -> dict:
     return result
 
 
+def read_keyboard_without_hid(cached: dict | None) -> dict:
+    # The K65 PLUS command interface can stall until the dongle is unplugged.
+    # Presence comes from USB sysfs; battery stays at the last cached value.
+    result = {
+        "kind": "keyboard",
+        "icon": KEYBOARD_ICON,
+        "name": "K65 PLUS Wireless",
+        "receiver": f"{KEYBOARD_RECEIVER:04x}",
+        "present": False,
+        "percent": None,
+        "charge": None,
+        "charge_label": "Unavailable",
+        "product_id": None,
+        "error": None,
+    }
+    if not usb_receiver_present(KEYBOARD_RECEIVER):
+        result["error"] = "Receiver not connected"
+        result["charge_label"] = "Disconnected"
+        return result
+
+    previous = (cached or {}).get("keyboard") or {}
+    if previous.get("percent") is not None:
+        merged = dict(previous)
+        merged["present"] = True
+        merged["stale"] = True
+        merged["error"] = None
+        merged["name"] = previous.get("name") or "K65 PLUS Wireless"
+        return merged
+
+    result["present"] = True
+    result["charge_label"] = "Connected"
+    result["error"] = "Battery polling disabled for this receiver"
+    return result
+
+
 def load_cache() -> dict | None:
     try:
         return json.loads(cache_path().read_text())
@@ -293,11 +344,12 @@ def merge_cached(device: dict, cached: dict | None) -> dict:
 def read_status(use_cache_on_failure: bool = True) -> dict:
     cached = load_cache() if use_cache_on_failure else None
     if use_cache_on_failure and cache_is_fresh(cached):
+        cached = dict(cached)
+        cached["keyboard"] = read_keyboard_without_hid(cached)
         return cached
     try:
         with HidLock():
             mouse = read_receiver(MOUSE_RECEIVER, "mouse")
-            keyboard = read_receiver(KEYBOARD_RECEIVER, "keyboard")
     except TimeoutError:
         if cached:
             cached["stale"] = True
@@ -311,18 +363,9 @@ def read_status(use_cache_on_failure: bool = True) -> dict:
             "charge_label": "Busy",
             "error": "Busy",
         }
-        keyboard = {
-            "kind": "keyboard",
-            "icon": KEYBOARD_ICON,
-            "name": "Keyboard",
-            "present": False,
-            "percent": None,
-            "charge_label": "Busy",
-            "error": "Busy",
-        }
 
     mouse = merge_cached(mouse, cached)
-    keyboard = merge_cached(keyboard, cached)
+    keyboard = read_keyboard_without_hid(cached)
     status = {
         "updated": int(time.time()),
         "mouse": mouse,

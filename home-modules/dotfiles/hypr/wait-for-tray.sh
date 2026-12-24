@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Electron tray clients probe the StatusNotifier host once at startup.
+# Tray clients probe the StatusNotifier host once at startup.
 # If Waybar is not ready yet they fall back to XEmbed and never retry.
 ready=0
 for _ in $(seq 1 75); do

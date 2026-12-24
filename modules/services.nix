@@ -15,6 +15,12 @@
     server.port = 6742;
   };
 
+  # OpenRGB runs as root and probes HID devices at startup. Keep it off the
+  # Corsair wireless receivers so the 2.4 GHz link stays up.
+  systemd.services.openrgb.preStart = ''
+    ${pkgs.python3}/bin/python3 ${./openrgb-keep-corsair-wireless-idle.py} /var/lib/OpenRGB/OpenRGB.json
+  '';
+
   services.flatpak = {
     enable = true;
     packages = ["org.vinegarhq.Sober"];

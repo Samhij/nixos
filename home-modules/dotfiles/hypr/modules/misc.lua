@@ -35,8 +35,8 @@ local lock        = "hyprlock"
 -------------------
 
 -- See https://wiki.hypr.land/configuring/core/autostart/
--- Discord and Fluxer create tray icons during startup. Wait until Waybar
--- owns the StatusNotifier host so those icons are not dropped.
+-- Discord, Fluxer, and OpenRGB create tray icons during startup. Wait until
+-- Waybar owns the StatusNotifier host so those icons are not dropped.
 local waitForTray = (os.getenv("HOME") or "/home/sam") .. "/.config/hypr/wait-for-tray.sh"
 
 hl.on("hyprland.start", function()
@@ -46,6 +46,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd(waitForTray .. " discord")
     -- Fluxer hides to the tray on --autostart when Start Minimized is enabled.
     hl.exec_cmd(waitForTray .. " fluxer-bin --autostart")
+    -- OpenRGB hides to the tray with --startminimized.
+    hl.exec_cmd(waitForTray .. " openrgb --startminimized")
 end)
 
 -------------------------------
@@ -76,6 +78,14 @@ hl.config({
         force_default_wallpaper = -1,    -- Set to 0 or 1 to disable the anime mascot wallpapers
         disable_hyprland_logo   = false, -- If true disables the random hyprland logo / anime girl background. :(
         vrr                     = 0,
+    },
+})
+
+-- DP-1 is HDR-capable. Hyprland 0.57 auto-HDR modesets the panel on fullscreen,
+-- which blanks the monitor and leaves SDR colors looking wrong.
+hl.config({
+    render = {
+        cm_auto_hdr = 0,
     },
 })
 

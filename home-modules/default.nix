@@ -1,4 +1,8 @@
-{lib, ...}: {
+{
+  lib,
+  pkgs,
+  ...
+}: {
   imports = [
     ./packages.nix
     ./theme.nix
@@ -21,5 +25,12 @@
       $DRY_RUN_CMD systemctl --user reload dbus-broker.service >/dev/null 2>&1 || \
       $DRY_RUN_CMD busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus ReloadConfig >/dev/null 2>&1 || true
     fi
+  '';
+
+  # The OpenRGB GUI can rescan HID devices even when the SDK server is idle.
+  home.activation.disableOpenrgbCorsairWireless = lib.hm.dag.entryAfter ["writeBoundary"] ''
+    config_dir="''${XDG_CONFIG_HOME:-$HOME/.config}/OpenRGB"
+    $DRY_RUN_CMD mkdir -p "$config_dir"
+    $DRY_RUN_CMD ${pkgs.python3}/bin/python3 ${../modules/openrgb-keep-corsair-wireless-idle.py} "$config_dir/OpenRGB.json"
   '';
 }

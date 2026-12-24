@@ -39,6 +39,7 @@
     phpstorm
     rust-rover
     stremio-linux-shell
+    vlc
   ];
 
   hypr = with pkgs; [

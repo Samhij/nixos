@@ -182,7 +182,7 @@ class BatteryWindow(Gtk.ApplicationWindow):
         self.connect("notify::is-active", self._on_active)
 
         self.refresh()
-        GLib.timeout_add_seconds(5, self.refresh)
+        GLib.timeout_add_seconds(15, self.refresh)
 
     def _on_key(self, _controller, keyval, _keycode, _state) -> bool:
         if keyval == Gdk.KEY_Escape:

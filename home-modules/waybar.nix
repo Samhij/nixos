@@ -86,7 +86,7 @@
         "custom/peripherals" = {
           exec = "${config.home.profileDirectory}/bin/peripheral-battery waybar";
           return-type = "json";
-          interval = 30;
+          interval = 60;
           tooltip = true;
           on-click = "${config.home.profileDirectory}/bin/peripheral-battery toggle";
         };

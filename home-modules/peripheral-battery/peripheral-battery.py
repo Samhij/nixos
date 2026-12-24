@@ -23,6 +23,9 @@ PROP_CHARGE = 0x10
 PROP_PRODUCT = 0x12
 READ_TIMEOUT_S = 0.45
 LOCK_WAIT_S = 2.0
+# Corsair Slipstream command interfaces stall if they are polled too often.
+# Waybar and the popup share this cache so the receivers are queried rarely.
+CACHE_TTL_S = 90
 
 MOUSE_RECEIVER = 0x1BDC
 KEYBOARD_RECEIVER = 0x2B07
@@ -183,22 +186,10 @@ def read_property(fd: int, prop: int) -> int | None:
 
 
 def read_level(fd: int) -> int | None:
-    previous: int | None = None
-    for _ in range(3):
-        tenths = read_property(fd, PROP_LEVEL)
-        if tenths is None or not (1 <= tenths <= 1000):
-            previous = None
-            continue
-        if previous is not None and abs(previous - tenths) <= 10:
-            return max(1, tenths // 10)
-        previous = tenths
-    if previous is not None:
-        return max(1, previous // 10)
-    return None
-
-
-def wake_device(fd: int) -> None:
-    transfer(fd, bytes([TARGET_DEVICE, CMD_HEARTBEAT]), timeout=0.3)
+    tenths = read_property(fd, PROP_LEVEL)
+    if tenths is None or not (1 <= tenths <= 1000):
+        return None
+    return max(1, tenths // 10)
 
 
 def read_receiver(product_id: int, kind: str) -> dict:
@@ -233,7 +224,6 @@ def read_receiver(product_id: int, kind: str) -> dict:
         return result
 
     try:
-        wake_device(fd)
         product = read_property(fd, PROP_PRODUCT)
         percent = read_level(fd)
         charge = read_property(fd, PROP_CHARGE)
@@ -272,6 +262,16 @@ def load_cache() -> dict | None:
         return None
 
 
+def cache_is_fresh(cached: dict | None) -> bool:
+    if not cached:
+        return False
+    try:
+        updated = int(cached.get("updated") or 0)
+    except (TypeError, ValueError):
+        return False
+    return updated > 0 and (time.time() - updated) < CACHE_TTL_S
+
+
 def save_cache(status: dict) -> None:
     tmp = cache_path().with_suffix(".tmp")
     tmp.write_text(json.dumps(status))
@@ -292,6 +292,8 @@ def merge_cached(device: dict, cached: dict | None) -> dict:
 
 def read_status(use_cache_on_failure: bool = True) -> dict:
     cached = load_cache() if use_cache_on_failure else None
+    if use_cache_on_failure and cache_is_fresh(cached):
+        return cached
     try:
         with HidLock():
             mouse = read_receiver(MOUSE_RECEIVER, "mouse")

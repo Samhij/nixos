@@ -42,6 +42,7 @@
     rust-rover
     stremio-linux-shell
     vlc
+    termius
   ];
 
   hypr = with pkgs; [

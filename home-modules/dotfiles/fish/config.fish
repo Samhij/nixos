@@ -2,10 +2,10 @@ function fish_greeting
 end
 
 if status is-interactive
-    abbr -a cl clear
+  abbr -a cl clear
+  set -U fish_user_paths /home/sam/.cargo/bin
 end
 
-fish_add_path "~/.cargo/bin"
 
 starship init fish | source
 direnv hook fish | source

@@ -6,14 +6,18 @@
     code-cursor-nix.url = "github:jacopone/code-cursor-nix";
     hyprsaver.url = "github:maravexa/hyprsaver";
     nix-flatpak.url = "github:gmodena/nix-flatpak/latest";
-
-    grok-bot = {
-      url = "github:jordangarrison/grok-bot-flake";
+    loaf-fm = {
+      url = "path:/home/sam/flakes/loaf-fm";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    grok-bot = {
+      url = "github:jordangarrison/grok-bot-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

@@ -115,20 +115,21 @@ class HidLock:
             self._fd = None
 
 
-def usb_receiver_present(product_id: int) -> bool:
+def usb_receiver_connection(product_id: int) -> str | None:
     usb_root = Path("/sys/bus/usb/devices")
     if not usb_root.exists():
-        return False
+        return None
     want_product = f"{product_id:04x}"
     for entry in usb_root.iterdir():
         try:
             vendor = (entry / "idVendor").read_text().strip().lower()
             product = (entry / "idProduct").read_text().strip().lower()
+            devnum = (entry / "devnum").read_text().strip()
         except OSError:
             continue
         if vendor == f"{VENDOR_ID:04x}" and product == want_product:
-            return True
-    return False
+            return f"{entry.name}:{devnum}"
+    return None
 
 
 def find_command_hidraw(product_id: int) -> str | None:
@@ -271,10 +272,8 @@ def read_receiver(product_id: int, kind: str) -> dict:
     return result
 
 
-def read_keyboard_without_hid(cached: dict | None) -> dict:
-    # The K65 PLUS command interface can stall until the dongle is unplugged.
-    # Presence comes from USB sysfs; battery stays at the last cached value.
-    result = {
+def keyboard_unavailable(error: str, charge_label: str) -> dict:
+    return {
         "kind": "keyboard",
         "icon": KEYBOARD_ICON,
         "name": "K65 PLUS Wireless",
@@ -282,28 +281,26 @@ def read_keyboard_without_hid(cached: dict | None) -> dict:
         "present": False,
         "percent": None,
         "charge": None,
-        "charge_label": "Unavailable",
+        "charge_label": charge_label,
         "product_id": None,
-        "error": None,
+        "error": error,
     }
-    if not usb_receiver_present(KEYBOARD_RECEIVER):
-        result["error"] = "Receiver not connected"
-        result["charge_label"] = "Disconnected"
-        return result
 
-    previous = (cached or {}).get("keyboard") or {}
-    if previous.get("percent") is not None:
-        merged = dict(previous)
-        merged["present"] = True
-        merged["stale"] = True
-        merged["error"] = None
-        merged["name"] = previous.get("name") or "K65 PLUS Wireless"
-        return merged
 
-    result["present"] = True
-    result["charge_label"] = "Connected"
-    result["error"] = "Battery polling disabled for this receiver"
-    return result
+def cached_keyboard_for_connection(cached: dict | None, connection_id: str | None) -> dict | None:
+    # The K65 PLUS command interface can stall after repeated HID queries.
+    # Reuse the battery read from this USB connection instead of polling again.
+    if not cached or not connection_id:
+        return None
+    previous = cached.get("keyboard") or {}
+    if previous.get("connection_id") != connection_id or previous.get("percent") is None:
+        return None
+    reused = dict(previous)
+    reused["present"] = True
+    reused["error"] = None
+    reused["stale"] = False
+    reused["name"] = previous.get("name") or "K65 PLUS Wireless"
+    return reused
 
 
 def load_cache() -> dict | None:
@@ -343,13 +340,31 @@ def merge_cached(device: dict, cached: dict | None) -> dict:
 
 def read_status(use_cache_on_failure: bool = True) -> dict:
     cached = load_cache() if use_cache_on_failure else None
-    if use_cache_on_failure and cache_is_fresh(cached):
-        cached = dict(cached)
-        cached["keyboard"] = read_keyboard_without_hid(cached)
-        return cached
+    keyboard_connection = usb_receiver_connection(KEYBOARD_RECEIVER)
+    keyboard_cached = cached_keyboard_for_connection(cached, keyboard_connection)
+    if use_cache_on_failure and cache_is_fresh(cached) and (
+        keyboard_cached is not None or keyboard_connection is None
+    ):
+        status = dict(cached)
+        if keyboard_cached is not None:
+            status["keyboard"] = keyboard_cached
+        elif keyboard_connection is None:
+            status["keyboard"] = merge_cached(
+                keyboard_unavailable("Receiver not connected", "Disconnected"),
+                cached,
+            )
+        return status
     try:
         with HidLock():
             mouse = read_receiver(MOUSE_RECEIVER, "mouse")
+            if keyboard_cached is not None:
+                keyboard = keyboard_cached
+            elif keyboard_connection is None:
+                keyboard = keyboard_unavailable("Receiver not connected", "Disconnected")
+            else:
+                keyboard = read_receiver(KEYBOARD_RECEIVER, "keyboard")
+                if keyboard.get("present") and keyboard.get("percent") is not None:
+                    keyboard["connection_id"] = keyboard_connection
     except TimeoutError:
         if cached:
             cached["stale"] = True
@@ -363,9 +378,10 @@ def read_status(use_cache_on_failure: bool = True) -> dict:
             "charge_label": "Busy",
             "error": "Busy",
         }
+        keyboard = keyboard_unavailable("Busy", "Busy")
 
     mouse = merge_cached(mouse, cached)
-    keyboard = read_keyboard_without_hid(cached)
+    keyboard = merge_cached(keyboard, cached)
     status = {
         "updated": int(time.time()),
         "mouse": mouse,

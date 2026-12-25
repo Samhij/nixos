@@ -4,8 +4,7 @@ in {
     wget
     gcc
     clang
-    rustc
-    cargo
+    rustup
     zig
     python314
     gnumake

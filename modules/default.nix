@@ -21,6 +21,8 @@ in {
   nix.settings.experimental-features = ["nix-command" "flakes"];
   nixpkgs.config.allowUnfree = true;
 
+  documentation.doc.enable = false;
+
   networking.hostName = "nixos-btw";
 
   networking.hosts = {

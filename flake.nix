@@ -6,7 +6,6 @@
     code-cursor-nix.url = "github:jacopone/code-cursor-nix";
     hyprsaver.url = "github:maravexa/hyprsaver";
     nix-flatpak.url = "github:gmodena/nix-flatpak/latest";
-    loaf-fm.url = "github:m-uvex/loaf-fm";
 
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";

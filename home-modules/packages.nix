@@ -30,7 +30,6 @@
   apps = with pkgs; [
     inputs.grok-bot.packages.${pkgs.system}.default
     inputs.code-cursor-nix.packages.${pkgs.system}.cursor
-    inputs.loaf-fm.packages.${pkgs.system}.default
     kitty
     vscode
     nemo

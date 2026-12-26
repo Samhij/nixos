@@ -89,6 +89,7 @@
           interval = 60;
           tooltip = true;
           on-click = "${config.home.profileDirectory}/bin/peripheral-battery toggle";
+          on-click-right = "/run/current-system/sw/bin/corsair-k65-reset";
         };
 
         tray = {

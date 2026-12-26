@@ -6,7 +6,7 @@ in {
     clang
     rustup
     zig
-    python314
+    python315
     gnumake
     gamescope
     dpms-off

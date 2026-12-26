@@ -429,6 +429,7 @@ def tooltip_for(status: dict) -> str:
             stale = " (last known)" if device.get("stale") else ""
             lines.append(f"{name}: {percent}% · {label}{stale}")
     lines.append("Click for details")
+    lines.append("Right-click to reset keyboard")
     return "\n".join(lines)
 
 

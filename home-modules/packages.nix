@@ -25,6 +25,7 @@
     nix-direnv
     neovim
     cursor-cli
+    cargo-bump
   ];
 
   apps = with pkgs; [

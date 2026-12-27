@@ -57,7 +57,7 @@
 
   fonts = with pkgs; [
     nerd-fonts.jetbrains-mono
-    nerd-fonts.iosevka
+    nerd-fonts.fira-code
   ];
 in {
   home.packages = cliTools ++ devTools ++ apps ++ hypr ++ fonts;

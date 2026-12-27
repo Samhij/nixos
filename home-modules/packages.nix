@@ -42,6 +42,7 @@
     stremio-linux-shell
     vlc
     termius
+    epic-games-launcher
   ];
 
   hypr = with pkgs; [

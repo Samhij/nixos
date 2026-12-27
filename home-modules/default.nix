@@ -5,10 +5,11 @@
 }: {
   imports = [
     ./packages.nix
-    ./theme.nix
-    ./waybar.nix
     ./peripheral-battery.nix
     ./portals.nix
+    ./programs.nix
+    ./theme.nix
+    ./waybar.nix
   ];
 
   home.stateVersion = "26.11";

@@ -6,6 +6,7 @@
     code-cursor-nix.url = "github:jacopone/code-cursor-nix";
     hyprsaver.url = "github:maravexa/hyprsaver";
     nix-flatpak.url = "github:gmodena/nix-flatpak/latest";
+    samhij-todo-app.url = "github:samhij/todo";
 
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";

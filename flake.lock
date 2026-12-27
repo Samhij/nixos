@@ -161,6 +161,22 @@
         "type": "github"
       }
     },
+    "nixpkgs_4": {
+      "locked": {
+        "lastModified": 1798271609,
+        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "code-cursor-nix": "code-cursor-nix",
@@ -168,7 +184,8 @@
         "home-manager": "home-manager",
         "hyprsaver": "hyprsaver",
         "nix-flatpak": "nix-flatpak",
-        "nixpkgs": "nixpkgs_3"
+        "nixpkgs": "nixpkgs_3",
+        "samhij-todo-app": "samhij-todo-app"
       }
     },
     "rust-overlay": {
@@ -189,6 +206,24 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "samhij-todo-app": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_4"
+      },
+      "locked": {
+        "lastModified": 1798390972,
+        "narHash": "sha256-k5ZqIGYG1bwYOTjRXuSAe3yT8KZ7/Qg0Q2AQxJ2x+7I=",
+        "owner": "samhij",
+        "repo": "todo",
+        "rev": "48776f41e5fdd0b3ef3a3a8a09d59c1125f9ef08",
+        "type": "github"
+      },
+      "original": {
+        "owner": "samhij",
+        "repo": "todo",
         "type": "github"
       }
     },

@@ -45,6 +45,7 @@
     vlc
     termius
     epic-games-launcher
+    qbittorrent
   ];
 
   hypr = with pkgs; [

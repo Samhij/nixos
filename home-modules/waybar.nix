@@ -49,26 +49,22 @@
 
         cpu = {
           interval = 5;
-          format = "󰻠 {usage}%";
+          format = " {usage}%";
           tooltip-format = "CPU {usage}%";
         };
 
         memory = {
           interval = 5;
-          format = "󰍛 {percentage}%";
+          format = " {percentage}%";
           tooltip-format = "Memory {used:0.1f} GiB / {total:0.1f} GiB";
         };
 
         network = {
-          interval = 5;
-          format-ethernet = "󰈀 {ipaddr}";
-          format-wifi = "{icon} {essid}";
-          format-linked = "󰈀 {ifname}";
-          format-disconnected = "󰈂 disconnected";
-          format-icons = ["󰤯" "󰤟" "󰤢" "󰤥" "󰤨"];
-          tooltip-format-ethernet = "{ifname}: {ipaddr}/{cidr}";
-          tooltip-format-wifi = "{essid} ({signalStrength}%)";
-          tooltip-format-disconnected = "Disconnected";
+          interval = 1;
+          format-wifi = " {essid} ({signalStrength})";
+          format-ethernet = "󰈀 {ifname}  {bandwidthDownBytes}  {bandwidthUpBytes}";
+          format-disconnected = " Disconnected";
+          tooltip-format = "{ifname} via {gwaddr}";
         };
 
         pulseaudio = {

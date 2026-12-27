@@ -11,6 +11,7 @@
 in {
   imports = [
     ./desktop.nix
+    ./fluxer.nix
     ./fonts.nix
     ./hardware.nix
     ./packages.nix

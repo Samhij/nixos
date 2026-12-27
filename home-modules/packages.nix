@@ -46,6 +46,7 @@
     termius
     epic-games-launcher
     qbittorrent
+    spotify
   ];
 
   hypr = with pkgs; [
